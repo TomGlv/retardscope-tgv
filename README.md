@@ -106,6 +106,7 @@ Ces colonnes servent à l'analyse exploratoire et à l'explication, jamais à l'
 `date_circulation`, `numero_train`, `gare_nom`, `gare_uic`, `mode_commercial` (TGV INOUI / OUIGO / Intercités…), `direction`, `heure_prevue`, `heure_reelle`, `retard_min`, `retard_sup5`, `retard_sup15`, `perturbe`, `effet`, `cause`, `message`, `heure`, `jour_semaine`, `weekend`, `mois`, `est_ouigo`.
 
 ## Licences des données
+- Retards train par train (`data/trains/`) : « Retards des trains : Train Nomade, d'après le temps réel SNCF Voyageurs », https://trainnomade.fr/donnees/retards-trains/, licence ODbL 1.0. Données filtrées (TGV uniquement), redistribuées sous ODbL.
 - SNCF Open Data (régularité TGV, gares) : licence ODbL. Source : SNCF Voyageurs / AQST.
 - Calendrier scolaire et jours fériés : Licence Ouverte Etalab.
 - Météo : Open-Meteo (CC BY 4.0), données ERA5 / Copernicus.

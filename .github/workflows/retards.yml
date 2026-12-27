@@ -1,0 +1,31 @@
+name: Collecte des retards SNCF
+on:
+  schedule:
+    - cron: "41 10 * * *"      # 11h41 à Paris l'hiver, 12h41 l'été (publication à partir de 11h)
+  workflow_dispatch:           # bouton « Run workflow » pour lancer à la main
+permissions:
+  contents: write
+concurrency: retards
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests "psycopg[binary]"
+      - run: python scripts/sync_retards.py
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}   # facultatif
+      - name: Enregistrer les nouveaux jours
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trains
+          git diff --cached --quiet && exit 0
+          git commit -m "Retards SNCF : nouveaux jours"
+          git pull --rebase
+          git push
